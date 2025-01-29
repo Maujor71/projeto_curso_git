@@ -60,3 +60,30 @@ def rd1_question_14(df):
     st.plotly_chart(fig, use_container_width=True)
 
     return None
+
+def rd2_question_1(df):
+    """
+    Análise se as motos com um único dono são mais caras em média que as outras motos
+    """
+    # Calculando o preço médio por tipo de proprietário
+    df_grouped = (
+        df.groupby("owner")
+        .agg(avg_price=pd.NamedAgg("selling_price", "mean"))
+        .reset_index()
+    )
+
+    # Criando o gráfico
+    fig = px.bar(
+        df_grouped,
+        x="owner",
+        y="avg_price",
+        labels={"owner": "Owner Types", "avg_price": "Average Price"},
+        color="owner",
+        text="avg_price",
+    )
+
+    fig.update_traces(textposition="outside")
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    return None
